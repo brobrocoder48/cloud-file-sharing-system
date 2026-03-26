@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault | Encrypted File Sharing</title>
+    <!-- Modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <main class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                SecureVault
+            </div>
+            <p class="subtitle">Military-grade AES-256 cloud sharing</p>
+        </header>
+
+        <!-- Initial Upload Panel -->
+        <section class="upload-section glass-panel" id="uploadPanel">
+            <div class="drop-zone" id="dropZone">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h3>Drag & Drop your files here</h3>
+                <p>or</p>
+                <label for="fileInput" class="btn-primary">Browse Files</label>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+            
+            <div class="upload-progress hidden" id="uploadProgress">
+                <p class="status-text">Encrypting and Uploading...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Panel -->
+        <section class="result-section glass-panel hidden" id="resultPanel">
+            <h3>File(s) Secured Successfully!</h3>
+            <p>Scan the QR code to instantly download the decrypted file(s).</p>
+            
+            <div class="qr-container" id="qrContainer">
+                <div id="qrcode"></div>
+            </div>
+            
+            <div class="link-box">
+                <input type="text" id="downloadLink" readonly>
+                <button id="copyBtn" class="btn-secondary">Copy</button>
+            </div>
+            
+            <button id="uploadNewBtn" class="btn-primary">Upload More Files</button>
+        </section>
+    </main>
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/static/script.js?v=2"></script>
+</body>
+</html>
